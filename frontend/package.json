@@ -16,7 +16,9 @@
     "pretest:e2e": "astro build",
     "test:e2e": "playwright test",
     "assets": "node scripts/prepare-assets.mjs",
-    "icons": "node --experimental-strip-types scripts/brand-icons.mjs"
+    "icons": "node --experimental-strip-types scripts/brand-icons.mjs",
+    "frost": "node scripts/winter-frost.mjs",
+    "snow": "node scripts/winter-snow.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^7.0.0",

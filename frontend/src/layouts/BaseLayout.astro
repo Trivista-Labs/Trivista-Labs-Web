@@ -5,7 +5,10 @@ import BaseHead from "../components/BaseHead.astro";
 import JsonLdScript from "../components/JsonLd.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
+import WinterSeason from "../components/WinterSeason.astro";
 import type { JsonLd } from "../lib/seo";
+import { winterLayer } from "../lib/season";
+import { christmasTheme } from "../data/season";
 import { site } from "../data/site";
 
 interface Props {
@@ -19,10 +22,12 @@ interface Props {
 }
 
 const { schema = [], ...head } = Astro.props;
+// The seasonal winter layer (src/data/season.ts). When it is off, it adds nothing to the page.
+const winter = winterLayer(christmasTheme);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" {...winter.rootAttributes}>
   <head>
     <BaseHead {...head} />
     {schema.map((data) => <JsonLdScript data={data} />)}
@@ -32,7 +37,7 @@ const { schema = [], ...head } = Astro.props;
     <main id="main" tabindex="-1">
       <slot />
     </main>
-    <SiteFooter />
+    <SiteFooter />{winter.render && <WinterSeason layer={winter} />}
     <script>
       import "../scripts/site";
       import "../scripts/motion";

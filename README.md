@@ -117,11 +117,30 @@ The visual language is written down in [`frontend/DESIGN.md`](frontend/DESIGN.md
 - **The Trivista mark** in `frontend/src/data/brand.ts` is traced from the original artwork as vector faces. `PenroseMark.astro` separates its three bands in depth.
 - **Motion** lives in `frontend/src/scripts/motion.ts`: reveals, the pointer-lit panels and tilts, and the live measurements in the "Evidence" panel. None of it runs with reduced motion, and content is never hidden unless it starts off screen.
 
+#### Seasonal winter theme
+
+A temporary layer of falling snow, frost and cold light that sits over the normal site and changes none of it. Everything is set in `frontend/src/data/season.ts`:
+
+| Setting | What it does |
+| --- | --- |
+| `enabled` | The master switch. `false` removes the layer from every page: no markup, stylesheet, script or image of it is loaded. |
+| `activeBetween` | `{ from: "12-01", until: "01-05" }` shows it only between those days (inclusive, crossing the new year), by each visitor's own clock, so it starts and stops without a deploy. `null` shows it whenever it is enabled. |
+| `snowfall` | Falling snow on or off. |
+| `frostEffects` | Frost in the corners of the dark panels, icy hairlines on the header and footer, and cold light in the page openings. |
+| `intensity` | `"subtle"` or `"moderate"`. Moderate adds about half as many flakes again and strengthens the frost. Flake counts, sizes and placement are set per sheet in `frontend/scripts/winter-snow.mjs`; fall speed and wind in `frontend/src/styles/winter.css`. |
+
+How it works:
+
+- `WinterSeason.astro` renders the snow as seven `aria-hidden` elements: three depths that sway with the wind, carrying four tiled sheets of flakes. `BaseLayout` renders it only while the season is enabled. Each sheet falls one tile and loops, moved only by compositor transforms: no script runs per frame, and the page has nothing to restyle as it falls, so the hero's 3D drawing keeps its frame budget (an earlier version with one element per flake made that drawing pause). Browsers pause it in background tabs, phones drop the foreground sheet and show about a quarter of the snow, and reduced motion, print and forced colours remove it. The snow never takes clicks or focus. Photographs, product screenshots and forms stand in front of it.
+- Every rule in `winter.css` is keyed on `html[data-winter]`, so nothing in it can affect the site out of season.
+- With dates set, a 165-byte inline script (`WinterClock.astro`) sets that attribute. It counts towards the home page's 10 KB JavaScript budget, and `tests/e2e/winter.spec.ts` checks it stays within it.
+- The frost drawings and snow sheets in `frontend/src/assets/winter/` are generated. Frost branches grow at 60 degrees, as ice does and as the mark is drawn: change the drawing in `frontend/scripts/winter-frost.mjs` and run `npm run frost`. To change the snow, edit `frontend/scripts/winter-snow.mjs` and run `npm run snow`, which also writes `frontend/src/styles/winter-snow.css`.
+
 ### Keeping the site's claims true
 
 The home page lists facts about this website, such as how much JavaScript it ships, in `frontend/src/data/principles.ts`. Visitors can check them in their browser, so they must stay accurate:
 
-- A browser test in `tests/e2e/site.spec.ts` fails if the home page ships 10 KB or more of its own compressed JavaScript. The 3D drawing is most of it, and loads only on pages that have one. Google Analytics is not counted in that figure, and the fact says so.
+- A browser test in `tests/e2e/site.spec.ts` fails if the home page ships 10 KB or more of its own compressed JavaScript. The 3D drawing is most of it, and loads only on pages that have one. Google Analytics is not counted in that figure, and the fact says so. In season, `tests/e2e/winter.spec.ts` checks the same limit with the winter theme's inline script counted too: there are about 10 bytes to spare, so any new script on the home page needs room made for it.
 - If you change analytics, cookies or third-party scripts, update those facts, the Privacy Policy and the Content-Security-Policy together.
 - Capability, project and founder copy should only state what the founders have confirmed.
 
