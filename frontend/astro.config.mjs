@@ -10,6 +10,21 @@ const contactApiOrigin = new URL(env.PUBLIC_CONTACT_API_URL || DEFAULT_CONTACT_A
 // Where Google Analytics loads from and sends to, per Google's guide to content security policies.
 const GOOGLE_ANALYTICS_HOSTS = "https://*.google-analytics.com https://*.googletagmanager.com";
 
+/**
+ * Vite wraps every dynamic import in a helper that preloads the styles and chunks it needs. Ours
+ * need none (their lists are always empty), so the helper is 600 bytes of the home page's 10 KB
+ * script budget that does nothing: this keeps the import alone. If a dynamically imported script
+ * ever brings its own CSS, remove this plugin, or that CSS will not load.
+ */
+const plainDynamicImports = {
+  name: "plain-dynamic-imports",
+  enforce: /** @type {const} */ ("post"),
+  /** @param {string} _code @param {string} id */
+  transform(_code, id) {
+    return id.includes("vite/preload-helper") ? "export const __vitePreload = (load) => load();" : undefined;
+  },
+};
+
 export default defineConfig({
   site: "https://trivistalabs.io",
   trailingSlash: "always",
@@ -35,6 +50,7 @@ export default defineConfig({
       PUBLIC_SHOW_DRAFTS: envField.boolean({ context: "client", access: "public", default: false }),
     },
   },
+  vite: { plugins: [plainDynamicImports] },
   image: {
     layout: "constrained",
     responsiveStyles: true,
