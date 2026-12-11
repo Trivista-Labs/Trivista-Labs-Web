@@ -117,30 +117,32 @@ The visual language is written down in [`frontend/DESIGN.md`](frontend/DESIGN.md
 - **The Trivista mark** in `frontend/src/data/brand.ts` is traced from the original artwork as vector faces. `PenroseMark.astro` separates its three bands in depth.
 - **Motion** lives in `frontend/src/scripts/motion.ts`: reveals, the pointer-lit panels and tilts, and the live measurements in the "Evidence" panel. None of it runs with reduced motion, and content is never hidden unless it starts off screen.
 
-#### Seasonal winter theme
+#### Christmas theme
 
-A temporary layer of falling snow, frost and cold light that sits over the normal site and changes none of it. Everything is set in `frontend/src/data/season.ts`:
+Each year from 1 December to 6 January the site wears a Christmas edition: a frosted charcoal header with icicles and a hat on the logo, fairy lights, baubles, a tree, gifts and a passing sleigh in the hero, snow on buttons and cards, Santa beside the mark in the closing panel, a snowbank at the footer, falling snow, and a greeting that can be dismissed. It sits over the normal site and changes none of it. Everything belongs to `frontend/src/christmas/`, and is set in `theme.ts` there:
 
 | Setting | What it does |
 | --- | --- |
-| `enabled` | The master switch. `false` removes the layer from every page: no markup, stylesheet, script or image of it is loaded. |
-| `activeBetween` | `{ from: "12-01", until: "01-05" }` shows it only between those days (inclusive, crossing the new year), by each visitor's own clock, so it starts and stops without a deploy. `null` shows it whenever it is enabled. |
-| `snowfall` | Falling snow on or off. |
-| `frostEffects` | Frost in the corners of the dark panels, icy hairlines on the header and footer, and cold light in the page openings. |
-| `intensity` | `"subtle"` or `"moderate"`. Moderate adds about half as many flakes again and strengthens the frost. Flake counts, sizes and placement are set per sheet in `frontend/scripts/winter-snow.mjs`; fall speed and wind in `frontend/src/styles/winter.css`. |
+| `CHRISTMAS_THEME` | The master switch. `false` removes the theme from every page, whatever the date: no markup, stylesheet, script or image of it is loaded. |
+| `SEASON` | `{ from: "12-01", until: "01-06" }`: the days it shows, both included, every year. |
+| `NAVBAR` | `"dark"` for the frosted charcoal header, or `"ivory"` to keep the site's own light header under the icicles and hat. |
+
+**To switch it off**, set `CHRISTMAS_THEME` to `false`, commit and deploy. Left on, it stops by itself on 7 January and returns on 1 December.
 
 How it works:
 
-- `WinterSeason.astro` renders the snow as seven `aria-hidden` elements: three depths that sway with the wind, carrying four tiled sheets of flakes. `BaseLayout` renders it only while the season is enabled. Each sheet falls one tile and loops, moved only by compositor transforms: no script runs per frame, and the page has nothing to restyle as it falls, so the hero's 3D drawing keeps its frame budget (an earlier version with one element per flake made that drawing pause). Browsers pause it in background tabs, phones drop the foreground sheet and show about a quarter of the snow, and reduced motion, print and forced colours remove it. The snow never takes clicks or focus. Photographs, product screenshots and forms stand in front of it.
-- Every rule in `winter.css` is keyed on `html[data-winter]`, so nothing in it can affect the site out of season.
-- With dates set, a 165-byte inline script (`WinterClock.astro`) sets that attribute. It counts towards the home page's 10 KB JavaScript budget, and `tests/e2e/winter.spec.ts` checks it stays within it.
-- The frost drawings and snow sheets in `frontend/src/assets/winter/` are generated. Frost branches grow at 60 degrees, as ice does and as the mark is drawn: change the drawing in `frontend/scripts/winter-frost.mjs` and run `npm run frost`. To change the snow, edit `frontend/scripts/winter-snow.mjs` and run `npm run snow`, which also writes `frontend/src/styles/winter-snow.css`.
+- **Dates.** A small inline script (`season.ts`, placed by `Greeting.astro`) checks the visitor's own date before the page is first painted. In season it sets `data-christmas` on `<html>`, with the year the season leads into, which the greeting shows. Every style is keyed on that attribute, so out of season nothing applies and no decoration is downloaded. `BaseLayout` adds its hash to the content security policy.
+- **The greeting** remembers that it was dismissed in `localStorage`, with the season's year, so it returns the next season. The Privacy Policy says so. Dismissing it leaves the rest of the theme on.
+- **Placing.** Components carry one line each, such as `<Christmas at="hero" />`, and `Decoration.astro` says what each place shows. Decorations are `aria-hidden`, ignore clicks, and are positioned over the page, so they never change its layout. Photographs, product screenshots and forms stand in front of the snow.
+- **Motion** is about 20 CSS animations of `transform` and `opacity`, with no script per frame, because the hero's 3D drawing measures its own frame time and stops on a slow page. Snow is five tiled sheets in four depths, not single flakes; the lights twinkle as four layers, one per colour. Nothing moves for the first three seconds (`--christmas-start` in `base.css`), and the snow is not prepared until then, so the theme never competes with the page as it loads. Keep `:has()` and bare `*` selectors out of its styles: they made phones restyle the whole page many times while opening it. Browsers pause the animations in hidden tabs. Phones drop the nearest snow and show fewer, smaller objects. A device too slow for the 3D drawing, or a visitor who asks for reduced motion, sees still decorations without the snow or the sleigh.
+- **The flat drawings** (icicles, lights, snow caps, pines, sleigh, frost, snow) are SVG files written by `frontend/scripts/christmas/`: change a drawing there and run `npm run christmas`.
+- **The objects** (Santa, tree, gifts, baubles, hat, pine branch) are original 3D models in `frontend/scripts/christmas/render.py`. To change one, render it with [Blender](https://www.blender.org/) 4.5 as the top of that file explains, then run `npm run christmas:images -- <folder of renders>`. Blender is not needed to build the site.
 
 ### Keeping the site's claims true
 
 The home page lists facts about this website, such as how much JavaScript it ships, in `frontend/src/data/principles.ts`. Visitors can check them in their browser, so they must stay accurate:
 
-- A browser test in `tests/e2e/site.spec.ts` fails if the home page ships 10 KB or more of its own compressed JavaScript. The 3D drawing is most of it, and loads only on pages that have one. Google Analytics is not counted in that figure, and the fact says so. In season, `tests/e2e/winter.spec.ts` checks the same limit with the winter theme's inline script counted too: there are about 10 bytes to spare, so any new script on the home page needs room made for it.
+- A browser test in `tests/e2e/site.spec.ts` fails if the home page ships 10 KB or more of its own compressed JavaScript. The 3D drawing is most of it, and loads only on pages that have one. Google Analytics is not counted in that figure, and the fact says so. `tests/e2e/christmas.spec.ts` checks the same limit with the Christmas theme's inline script counted too.
 - If you change analytics, cookies or third-party scripts, update those facts, the Privacy Policy and the Content-Security-Policy together.
 - Capability, project and founder copy should only state what the founders have confirmed.
 

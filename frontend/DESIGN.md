@@ -94,7 +94,7 @@ The site is **light, with dark technical moments**. Tokens live in `src/styles/t
 ## 9. Light and texture
 
 - **Teal is light, not paint.** It appears as edge light, pulses, the lit segment of a state, and a single soft source in dark sections. It is never a large fill on light surfaces.
-- **The isometric lattice** (`--lattice`, `--lattice-dark`) is the only texture. It is barely visible and fades out from a focal point. There is no noise, no glassmorphism and no cursor glow.
+- **The isometric lattice** (`--lattice`, `--lattice-dark`) is the only texture. It is barely visible and fades out from a focal point. There is no noise, no glassmorphism and no cursor glow. (The Christmas theme, in season only, adds its own frost, snow and objects over this language without changing it: see "Christmas theme" in the README.)
 - **Dark surfaces are graphite** (`--graphite*`) and step up in value, rather than getting darker shadows.
 
 ## Phones
