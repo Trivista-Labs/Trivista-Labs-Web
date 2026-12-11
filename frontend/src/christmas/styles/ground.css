@@ -1,0 +1,57 @@
+/* The footer's winter ground: pines behind a bank of snow that the page comes to rest on. */
+
+/* The footer's own stacking context, so the snow lies over its ground but under its text. */
+html[data-christmas] .site-footer {
+  position: relative;
+  isolation: isolate;
+}
+html[data-christmas] .christmas-ground {
+  top: -4.25rem;
+  right: 0;
+  left: 0;
+  z-index: -1;
+  height: 12rem;
+  /* Drawn only as the footer comes near. */
+  content-visibility: auto;
+}
+.christmas-ground__back {
+  background: url("../assets/drift-back.svg") 0 1.6rem / 100% 6rem no-repeat;
+}
+.christmas-ground__pines {
+  background:
+    url("../assets/pines-left.svg") 3vw 0 / auto 5.6rem no-repeat,
+    url("../assets/pines-right.svg") 46vw 1.1rem / auto 4.6rem no-repeat;
+}
+.christmas-ground__front {
+  background: url("../assets/drift-front.svg") 0 2.6rem / 100% 9.4rem no-repeat;
+}
+@media (max-width: 47.99em) {
+  html[data-christmas] .christmas-ground {
+    top: -3rem;
+    height: 9.5rem;
+  }
+  .christmas-ground__back {
+    background-size: 180% 5rem;
+  }
+  .christmas-ground__pines {
+    background: url("../assets/pines-left.svg") -1rem 0 / auto 4.4rem no-repeat;
+  }
+  .christmas-ground__front {
+    background-position: 40% 2.1rem;
+    background-size: 180% 7.4rem;
+  }
+}
+
+html[data-christmas] .christmas-message {
+  display: block;
+  flex: 1 0 100%;
+  margin-bottom: var(--space-sm);
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+.christmas-message strong {
+  color: var(--teal-ink);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}

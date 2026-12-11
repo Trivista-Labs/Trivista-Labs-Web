@@ -1,0 +1,68 @@
+---
+// What the Christmas theme shows in each place. Pages use it through <Christmas at="..." />.
+//
+// Decorations are hidden from assistive technology, never take a click, a touch or the focus, and
+// are positioned over the page rather than in it, so they never move its layout. Out of season they
+// are display: none, and their images, all lazy, are never downloaded.
+import Greeting from "./Greeting.astro";
+import Lights from "./Lights.astro";
+import Ornament from "./Ornament.astro";
+import Snowfall from "./Snowfall.astro";
+import type { Place } from "./theme";
+// Linked rather than imported as a style: Astro adds the styles of every component a page imports
+// to the page, rendered or not, which would leave them on the site when the theme is off.
+import styles from "./styles/christmas.css?url";
+
+interface Props {
+  at: Place;
+}
+
+const { at: place } = Astro.props;
+---
+
+{place === "head" && <link rel="stylesheet" href={styles} />}
+{place === "page-top" && <Greeting />}
+{place === "page-end" && <Snowfall />}
+{place === "logo" && <Ornament name="hat" width={34} class="christmas-hat" />}
+{place === "navbar" && <span class="christmas-decor christmas-icicles" aria-hidden="true" />}
+{
+  place === "hero" && (
+    <>
+      <Lights />
+      <Ornament name="bauble-red" width={52} class="christmas-bauble christmas-bauble--1" />
+      <Ornament name="bauble-teal" width={42} class="christmas-bauble christmas-bauble--2" />
+      <Ornament name="bauble-gold" width={36} class="christmas-bauble christmas-bauble--3" />
+      <span class="christmas-decor christmas-sleigh" aria-hidden="true" />
+      <Ornament name="gifts" width={240} class="christmas-hero-gifts" />
+      <Ornament name="tree" width={220} class="christmas-hero-tree" />
+    </>
+  )
+}
+{place === "hero-text" && <Ornament name="tree" width={150} class="christmas-hero-aside" />}
+{
+  (place === "page-hero" || place === "dark-panel") && (
+    <>
+      <Ornament name="sprig" width={230} class="christmas-sprig" />
+      <Ornament name="bauble-red" width={44} class="christmas-bauble christmas-bauble--page-1" />
+      <Ornament name="bauble-gold" width={34} class="christmas-bauble christmas-bauble--page-2" />
+    </>
+  )
+}
+{place === "principles" && <Ornament name="tree" width={360} class="christmas-principles-tree" />}
+{place === "closing" && <Ornament name="santa" width={300} class="christmas-santa" />}
+{
+  place === "footer" && (
+    <span class="christmas-decor christmas-ground" aria-hidden="true">
+      <i class="christmas-ground__back" />
+      <i class="christmas-ground__pines" />
+      <i class="christmas-ground__front" />
+    </span>
+  )
+}
+{
+  place === "footer-message" && (
+    <p class="christmas-message">
+      <strong>BUILD. INNOVATE. SCALE.</strong> — Wishing You a Wonderful Christmas.
+    </p>
+  )
+}

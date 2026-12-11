@@ -1,0 +1,34 @@
+/* Shared by every part of the theme. Teal and charcoal stay the brand's colours: these are the
+   season's accents. */
+html[data-christmas] {
+  --christmas-red: #d62839;
+  --christmas-cranberry: #941d2d;
+  --christmas-evergreen: #145b45;
+  --christmas-pine: #214c3d;
+  --christmas-gold: #f4c95d;
+  --christmas-ice: #ddf5ff;
+  --christmas-ice-tint: #bfeaf5;
+  /* Decorations hold still while the page is still loading, so they never compete with it. */
+  --christmas-start: 3s;
+}
+
+/* A decoration: over the page, never in its layout, and never in the way. */
+.christmas-decor,
+.christmas-message {
+  display: none;
+}
+html[data-christmas] .christmas-decor {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+.christmas-decor img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.christmas-decor i {
+  position: absolute;
+  inset: 0;
+}

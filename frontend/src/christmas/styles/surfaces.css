@@ -1,0 +1,52 @@
+/* Snow and frost on the site's own surfaces: buttons, framed cards and section labels.
+   Snow is a border image laid above an element's top edge. It takes no space, can't cover the
+   text, and is drawn under the element's own face, so it looks settled behind the edge. */
+
+/* ---------- Buttons ---------- */
+
+html[data-christmas] .button--primary {
+  border-image: url("../assets/snow-cap.svg") 16 44 0 44 / 8px 46px 0 25px / 7px 0 0 round;
+}
+/* A sparkle runs along the snow on hover. */
+html[data-christmas] .button--primary:hover::before {
+  background:
+    url("../assets/sparkle.svg") 0 0 / 0 no-repeat,
+    var(--button-fill);
+  animation: christmas-sparkle 0.9s ease-out;
+}
+@keyframes christmas-sparkle {
+  from {
+    background-position: 8% 6%, 0 0;
+    background-size: 2px, auto;
+  }
+  40% {
+    background-size: 15px, auto;
+  }
+  to {
+    background-position: 80% 6%, 0 0;
+    background-size: 0, auto;
+  }
+}
+
+/* ---------- Cards ---------- */
+
+/* The service drawings, the projects' showcases, the contact form and the evidence panel. */
+html[data-christmas] :is(.layer__visual, .showcase, .evidence, .contact__form) {
+  border-image: url("../assets/snow-cap.svg") 16 44 0 44 / 14px 40px 0 / 13px 0 0 round;
+}
+html[data-christmas] :is(.layer__visual, .showcase, .contact__form):not(:hover, :focus-within) {
+  --frame-edge: #a9cfdc;
+}
+html[data-christmas] .evidence {
+  --frame-edge: rgb(191 234 245 / 0.4);
+}
+
+/* ---------- Section labels ---------- */
+
+html[data-christmas] .section-heading .eyebrow::after {
+  content: "";
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  background: url("../assets/snowflake.svg") center / contain no-repeat;
+}

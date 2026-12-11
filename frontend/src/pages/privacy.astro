@@ -1,5 +1,6 @@
 ---
 import PageHero from "../components/PageHero.astro";
+import { CHRISTMAS_THEME } from "../christmas/theme";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { fullAddress, site } from "../data/site";
 // Plain-language policy that matches what the site does today. Have it reviewed before launch.
@@ -65,6 +66,14 @@ import { fullAddress, site } from "../data/site";
           DMCA.com confirm that this website is registered for copyright protection. Like any website your browser
           contacts, DMCA.com receives your IP address and browser details when the badge loads. It sets no cookies.
         </p>
+        {
+          CHRISTMAS_THEME && (
+            <p>
+              In the Christmas season, if you close the greeting at the top of the page, your browser remembers that so
+              it does not show again until the next season. This stays in your browser and is never sent to us.
+            </p>
+          )
+        }
 
         <h2>How it is handled</h2>
         <p>

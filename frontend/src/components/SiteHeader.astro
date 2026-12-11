@@ -1,6 +1,7 @@
 ---
 import ArrowIcon from "./ArrowIcon.astro";
 import BrandMark from "./BrandMark.astro";
+import Christmas from "../christmas/Christmas.astro";
 import { navigation, site } from "../data/site";
 
 const path = Astro.url.pathname;
@@ -13,7 +14,7 @@ const onContact = isCurrent("/contact/");
   <div class="container site-header__bar">
     <a class="brand" href="/" aria-label="Trivista Labs home">
       <BrandMark />
-      <span class="brand__name">Trivista Labs</span>
+      <span class="brand__name">Trivista Labs</span><Christmas at="logo" />
     </a>
 
     <nav class="site-nav" aria-label="Main">
@@ -85,7 +86,7 @@ const onContact = isCurrent("/contact/");
         <span>{site.locality}, {site.country}</span>
       </p>
     </nav>
-  </div>
+  </div><Christmas at="navbar" />
 </header>
 
 <style>

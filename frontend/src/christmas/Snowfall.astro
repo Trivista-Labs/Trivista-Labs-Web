@@ -1,0 +1,22 @@
+---
+// The falling snow. Each depth sways with the wind and carries its sheets of flakes
+// (styles/atmosphere.css, drawn by scripts/christmas/snow.mjs).
+const depths = [
+  { depth: "far", sheets: ["far-a", "far-b"] },
+  { depth: "mid", sheets: ["mid"] },
+  { depth: "near", sheets: ["near"] },
+  { depth: "passing", sheets: ["passing"] },
+];
+---
+
+<div class="christmas-snow" aria-hidden="true">
+  {
+    depths.map(({ depth, sheets }) => (
+      <div class={`christmas-snow__depth christmas-snow__depth--${depth}`}>
+        {sheets.map((sheet) => (
+          <i class={`christmas-snow__sheet christmas-snow__sheet--${sheet}`} />
+        ))}
+      </div>
+    ))
+  }
+</div>

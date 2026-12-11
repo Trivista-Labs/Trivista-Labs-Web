@@ -1,0 +1,14 @@
+---
+// The Christmas theme's one way into the site. Components and pages hold a line each, such as
+// <Christmas at="hero" />, which renders nothing at all while the theme is off in theme.ts.
+import Decoration from "./Decoration.astro";
+import { CHRISTMAS_THEME, type Place } from "./theme";
+
+interface Props {
+  at: Place;
+}
+
+const { at } = Astro.props;
+---
+
+{CHRISTMAS_THEME && <Decoration at={at} />}

@@ -1,0 +1,181 @@
+/*
+  The air: falling snow, frost on the dark panels and cold light in the page openings.
+
+  Snow is nine elements: four depths, each swaying with the wind, carrying five tiled SVG sheets of
+  flakes (snow-sheets.css, from scripts/christmas/snow.mjs). Only their transforms animate, on the
+  compositor: no script runs per frame, the page has no style to recalculate as the snow falls (so
+  the 3D drawing in the hero keeps its full frame budget), and browsers pause it in hidden tabs.
+*/
+
+/* ---------- Snowfall ---------- */
+
+.christmas-snow {
+  display: none;
+}
+html[data-christmas] .christmas-snow {
+  position: fixed;
+  inset: 0;
+  /* Above the page, under the sticky header (20) and its menu sheet. */
+  z-index: 15;
+  display: block;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+  /* It arrives after the page: until then its sheets are not even styled, so they take nothing from
+     the page as it loads, nor from the 3D drawing in the hero as it times its first frames to
+     judge whether the device can animate it. */
+  animation: christmas-arrive 2.4s ease-out var(--christmas-start) both;
+}
+
+/* Photographs, product screenshots and forms stand in front of the snow, so no flake ever crosses
+   a face, a screenshot or a field being typed in: image frames (.tv-cut), product showcases
+   (.work-card) and the frame around a form. Each is already positioned and a stacking context,
+   so the z-index changes only what paints over them: the snow (15) goes behind, the header (20)
+   stays in front. */
+html[data-christmas] :is(.tv-cut, .work-card, .contact__form) {
+  position: relative;
+  z-index: 16;
+}
+
+/* A depth. The wind sways all its flakes together, and carries near flakes further than distant
+   ones; each depth keeps its own rhythm, and gusts unevenly, so they never move as one. */
+.christmas-snow__depth {
+  position: absolute;
+  inset: 0;
+  animation: christmas-wind var(--wind-time) ease-in-out var(--wind-delay) infinite alternate;
+}
+.christmas-snow__depth--far {
+  --wind: 16px;
+  --wind-time: 23s;
+  --wind-delay: -7s;
+}
+.christmas-snow__depth--mid {
+  --wind: 36px;
+  --wind-time: 27s;
+  --wind-delay: -3s;
+}
+.christmas-snow__depth--near {
+  --wind: 62px;
+  --wind-time: 21s;
+  --wind-delay: -11s;
+}
+.christmas-snow__depth--passing {
+  --wind: 120px;
+  --wind-time: 31s;
+  --wind-delay: -15s;
+}
+
+/* A sheet of flakes: one tile taller than the screen and wider by the wind's reach, so it falls a
+   whole tile each cycle and starts again exactly where it began. */
+.christmas-snow__sheet {
+  position: absolute;
+  top: calc(var(--tile-h) * -1);
+  left: calc(var(--wind) * -1);
+  width: calc(100% + var(--wind) * 2);
+  height: calc(100% + var(--tile-h));
+  background-size: var(--tile-w) var(--tile-h);
+  animation: christmas-fall var(--fall-time) linear infinite;
+}
+/* Fall speed, as the time to fall one tile: distant flakes drift, near ones hurry past. Two
+   distant sheets at different speeds, so the far snow never moves in step. The passing sheet is
+   mostly empty: now and then one large flake drifts by close to the viewer. */
+.christmas-snow__sheet--far-a {
+  --fall-time: 21s;
+}
+.christmas-snow__sheet--far-b {
+  --fall-time: 24s;
+}
+.christmas-snow__sheet--mid {
+  --fall-time: 14s;
+}
+.christmas-snow__sheet--near {
+  --fall-time: 11.5s;
+}
+.christmas-snow__sheet--passing {
+  --fall-time: 15s;
+}
+
+@keyframes christmas-fall {
+  to {
+    transform: translateY(var(--tile-h));
+  }
+}
+@keyframes christmas-wind {
+  from {
+    transform: translateX(calc(var(--wind) * -1));
+  }
+  28% {
+    transform: translateX(calc(var(--wind) * 0.1));
+  }
+  46% {
+    transform: translateX(calc(var(--wind) * -0.3));
+  }
+  74% {
+    transform: translateX(calc(var(--wind) * 0.75));
+  }
+  to {
+    transform: translateX(calc(var(--wind) * 1));
+  }
+}
+@keyframes christmas-arrive {
+  from {
+    visibility: hidden;
+    content-visibility: hidden;
+    opacity: 0;
+  }
+}
+
+/* Phones and touch screens drop the near sheets. The tiles are drawn in pixels, so a small screen
+   also shows fewer of the other flakes: about a quarter of the snow on a phone. */
+@media (max-width: 47.99em), (pointer: coarse) {
+  :is(.christmas-snow__depth--near, .christmas-snow__depth--passing) {
+    display: none;
+  }
+}
+
+/* ---------- Frost and cold light ---------- */
+
+/* Frost creeping in from the cut corners of the dark panels, behind their content. */
+html[data-christmas] :is(.section--dark, .cta)::after {
+  --frost-size: clamp(150px, 19vw, 300px);
+  --frost-size-small: clamp(110px, 12vw, 200px);
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgb(240 251 253), rgb(186 230 240) 50%, rgb(150 208 224));
+  -webkit-mask:
+    url("../assets/frost-corner.svg") left top / var(--frost-size) no-repeat,
+    url("../assets/frost-corner-small.svg") right bottom / var(--frost-size-small) no-repeat;
+  mask:
+    url("../assets/frost-corner.svg") left top / var(--frost-size) no-repeat,
+    url("../assets/frost-corner-small.svg") right bottom / var(--frost-size-small) no-repeat;
+  opacity: 0.75;
+}
+
+/* Page openings: cold light falling on the drawing, and a low mist that clears before the edge,
+   so the opening still blends into the section below. Behind the season's objects (-1). */
+html[data-christmas] :is(.hero, .page-hero)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(46rem 24rem at 80% 0%, rgb(206 234 243 / 0.5), transparent 70%),
+    radial-gradient(ellipse 70% 16% at 50% 80%, rgb(226 238 243 / 0.55), transparent 100%);
+  opacity: 0.75;
+}
+
+/* An icy hairline under the header. */
+html[data-christmas] .site-header::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgb(140 190 208 / 0.5) 18%, rgb(140 190 208 / 0.5) 82%, transparent);
+}

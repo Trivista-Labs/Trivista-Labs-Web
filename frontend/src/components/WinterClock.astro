@@ -1,9 +1,0 @@
-<script>
-  // Switches the winter layer on when the visitor's own date is in season, so it starts and stops
-  // by itself without a new deploy. BaseLayout renders this only for a dated season, and puts the
-  // season on <html>. Kept tiny: it counts towards the home page's 10 KB JavaScript budget.
-  import { isInSeason } from "../lib/season";
-
-  const data = document.documentElement.dataset;
-  if (isInSeason(+(data.winterFrom ?? 0), +(data.winterUntil ?? 0), new Date())) data.winter = data.winterLevel;
-</script>

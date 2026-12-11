@@ -1,0 +1,47 @@
+/*
+  The Christmas theme, linked by src/christmas/Christmas.astro and set in src/christmas/theme.ts.
+
+  Every rule is keyed on html[data-christmas], which a script adds only in season: without it
+  nothing here applies, and no original style is changed.
+
+  The parts, from the ground up: shared colours and rules, snow and frost, the header, snow on
+  buttons and cards, the objects, and the footer.
+*/
+@import "./base.css";
+@import "./snow-sheets.css";
+@import "./atmosphere.css";
+@import "./navbar.css";
+@import "./surfaces.css";
+@import "./objects.css";
+@import "./ground.css";
+
+/* Comfort and output. Last, so these rules win over the parts above. */
+
+/* A device too slow to animate the hero's 3D drawing (src/scripts/scene.ts) keeps the decorations,
+   still, without the snow or the sleigh. Reduced motion means the same.
+   No :has() here, nor a bare * below <html>: either makes the browser restyle the whole page
+   each time another part of it arrives, which doubled the work of opening the home page on a phone. */
+html[data-christmas][data-scene-motion="paused"] :is(.christmas-decor, .christmas-lights__glow) {
+  animation: none !important;
+}
+html[data-christmas][data-scene-motion="paused"] :is(.christmas-snow, .christmas-sleigh) {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-christmas] :is(.site-header, .button)::before,
+  html[data-christmas] :is(.site-header, .button)::after,
+  html[data-christmas] :is(.christmas-decor, .christmas-lights__glow) {
+    animation: none !important;
+  }
+  html[data-christmas] :is(.christmas-snow, .christmas-sleigh) {
+    display: none;
+  }
+}
+@media print, (forced-colors: active) {
+  html[data-christmas] :is(.christmas-decor, .christmas-snow, .christmas-greeting) {
+    display: none;
+  }
+  html[data-christmas] :is(.section--dark, .cta, .hero, .page-hero, .site-header)::after {
+    display: none;
+  }
+}

@@ -256,7 +256,8 @@ function mount(root: HTMLElement, tier: Tier): void {
     costs.push(performance.now() - started);
     if (costs.length === FRAME_SAMPLE && median(costs) > budgetMs) {
       still = true;
-      surface.dataset.sceneMotion = "paused";
+      // On <html> too, so a theme can slow down with it without a :has() over the whole page.
+      surface.dataset.sceneMotion = document.documentElement.dataset.sceneMotion = "paused";
       drawFrame(0);
     }
   };

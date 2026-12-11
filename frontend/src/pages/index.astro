@@ -8,6 +8,7 @@ import ProcessSteps from "../components/ProcessSteps.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import StackDiagram from "../components/StackDiagram.astro";
 import WorkCard from "../components/WorkCard.astro";
+import Christmas from "../christmas/Christmas.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { founders } from "../data/founders";
 import { site } from "../data/site";
@@ -45,10 +46,10 @@ const work = (await getWork()).slice(0, 3);
             Start a project
           </a>
           <a class="link-arrow" href="/capabilities/">See what we build<ArrowIcon /></a>
-        </div>
+        </div><Christmas at="hero-text" />
       </div>
       <StackDiagram />
-    </div>
+    </div><Christmas at="hero" />
   </section>
 
   <section class="section tone-tint" aria-labelledby="build-title">
@@ -80,7 +81,7 @@ const work = (await getWork()).slice(0, 3);
     )
   }
 
-  <section class="section section--dark" aria-labelledby="process-title">
+  <section class="section section--dark" aria-labelledby="process-title"><Christmas at="dark-panel" />
     <div class="container">
       <SectionHeading eyebrow="How we build" title="From the first conversation to a system in use." id="process-title" index={3}>
         <p>

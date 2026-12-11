@@ -1,6 +1,7 @@
 ---
 import BrandMark from "./BrandMark.astro";
 import OfficeAddress from "./OfficeAddress.astro";
+import Christmas from "../christmas/Christmas.astro";
 import { navigation, site, social } from "../data/site";
 
 const year = new Date().getFullYear();
@@ -15,7 +16,7 @@ dmcaStatus.searchParams.set("refurl", new URL(Astro.url.pathname, Astro.site).hr
 const dmcaBadge = `https://images.dmca.com/Badges/dmca_protected_sml_120m.png?ID=${site.dmcaProtectionId}`;
 ---
 
-<footer class="site-footer">
+<footer class="site-footer"><Christmas at="footer" />
   <div class="container site-footer__grid">
     <div class="site-footer__brand">
       <a class="site-footer__logo" href="/">
@@ -88,7 +89,7 @@ const dmcaBadge = `https://images.dmca.com/Badges/dmca_protected_sml_120m.png?ID
     </div>
   </div>
 
-  <div class="container site-footer__base">
+  <div class="container site-footer__base"><Christmas at="footer-message" />
     <p>&copy; {year} {site.legalName}. All rights reserved.</p>
     <p class="site-footer__coordinates">{site.locality} · {site.coordinates.latitude}° N, {site.coordinates.longitude}° E</p>
   </div>

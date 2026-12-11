@@ -1,0 +1,311 @@
+/* The season's objects: lights, baubles, tree, gifts, sleigh and Santa.
+
+   Objects stand behind the page's content (-1, inside each section's own stacking context), so
+   they can never cover a word or a control, whatever the screen's width. */
+
+html[data-christmas] {
+  /* Where the container's content ends, measured from the right of the screen. */
+  --christmas-edge: max(var(--gutter), calc(50% - var(--container) / 2 + var(--gutter)));
+}
+
+/* ---------- Lights ---------- */
+
+html[data-christmas] .christmas-lights {
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 125px;
+}
+.christmas-lights i {
+  --swag: none;
+  background:
+    var(--swag) right top no-repeat,
+    var(--row) 0 0 repeat-x;
+}
+.christmas-lights i:first-child {
+  --row: url("../assets/lights-row.svg");
+}
+.christmas-lights__glow--teal {
+  --row: url("../assets/lights-row-teal.svg");
+  --twinkle: 3.4s;
+}
+.christmas-lights__glow--gold {
+  --row: url("../assets/lights-row-gold.svg");
+  --twinkle: 4.3s;
+}
+.christmas-lights__glow--red {
+  --row: url("../assets/lights-row-red.svg");
+  --twinkle: 3.9s;
+}
+.christmas-lights__glow--warm {
+  --row: url("../assets/lights-row-warm.svg");
+  --twinkle: 5.1s;
+}
+.christmas-lights .christmas-lights__glow {
+  animation: christmas-twinkle var(--twinkle) ease-in-out calc(var(--christmas-start) + var(--twinkle) * 0.2) infinite alternate;
+}
+@keyframes christmas-twinkle {
+  0%,
+  22% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 0.45;
+  }
+  70% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0.25;
+  }
+}
+/* Narrower screens leave less room above the first line, so the string is shallower. */
+@media (max-width: 79.99em) {
+  .christmas-lights i {
+    background-size: auto, 440px auto;
+  }
+}
+@media (max-width: 47.99em) {
+  .christmas-lights i {
+    background-size: auto, 336px auto;
+  }
+}
+/* Wide screens have an open corner above the drawing, where a deeper string hangs. */
+@media (min-width: 80em) {
+  .christmas-lights i:first-child {
+    --swag: url("../assets/lights-swag.svg");
+  }
+  .christmas-lights .christmas-lights__glow--teal {
+    --swag: url("../assets/lights-swag-teal.svg");
+  }
+  .christmas-lights .christmas-lights__glow--gold {
+    --swag: url("../assets/lights-swag-gold.svg");
+  }
+  .christmas-lights .christmas-lights__glow--red {
+    --swag: url("../assets/lights-swag-red.svg");
+  }
+  .christmas-lights .christmas-lights__glow--warm {
+    --swag: url("../assets/lights-swag-warm.svg");
+  }
+}
+
+/* ---------- Baubles ---------- */
+
+/* Each hangs on a thread from the top of its section and swings from there. */
+html[data-christmas] .christmas-bauble {
+  top: 0;
+  right: var(--from-right);
+  z-index: -1;
+  width: var(--size);
+  padding-top: var(--thread);
+  filter: drop-shadow(0 10px 8px rgb(var(--shadow-tint) / 0.18));
+  transform: rotate(-3.2deg);
+  transform-origin: 50% 0;
+  animation: christmas-swing var(--swing) ease-in-out var(--christmas-start) infinite alternate;
+}
+.christmas-bauble::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: calc(var(--thread) + 2px);
+  background: linear-gradient(180deg, rgb(160 120 40 / 0.35), #b98f3c);
+}
+@keyframes christmas-swing {
+  from {
+    transform: rotate(-3.2deg);
+  }
+  to {
+    transform: rotate(3.2deg);
+  }
+}
+.christmas-bauble--1 {
+  --size: 3.1rem;
+  --thread: 84px;
+  --from-right: 195px;
+  --swing: 4.6s;
+}
+.christmas-bauble--2 {
+  --size: 2.5rem;
+  --thread: 112px;
+  --from-right: 92px;
+  --swing: 5.4s;
+}
+.christmas-bauble--3 {
+  --size: 2.1rem;
+  --thread: 62px;
+  --from-right: 14px;
+  --swing: 3.8s;
+}
+/* Without that open corner, one small bauble hangs in the margin beside the headline. */
+@media (max-width: 79.99em) {
+  html[data-christmas] :is(.christmas-bauble--1, .christmas-bauble--2) {
+    display: none;
+  }
+}
+@media (max-width: 47.99em) {
+  .christmas-bauble--3 {
+    --size: 1.75rem;
+    --thread: 58px;
+    --from-right: 2px;
+  }
+}
+
+/* ---------- Hero: tree, gifts and sleigh ---------- */
+
+html[data-christmas] :is(.christmas-hero-tree, .christmas-hero-gifts) {
+  z-index: -1;
+}
+html[data-christmas] .christmas-hero-tree {
+  right: calc(var(--christmas-edge) - 1rem);
+  bottom: 0.25rem;
+  width: 12rem;
+}
+html[data-christmas] .christmas-hero-gifts {
+  right: calc(var(--christmas-edge) + 11.5rem);
+  bottom: 0.5rem;
+  width: 14rem;
+}
+html[data-christmas] .hero__text {
+  position: relative;
+}
+html[data-christmas] .christmas-hero-aside {
+  display: none;
+}
+@media (max-width: 79.99em) {
+  html[data-christmas] .christmas-hero-tree {
+    width: 10rem;
+  }
+  html[data-christmas] .christmas-hero-gifts {
+    right: calc(var(--christmas-edge) + 9.5rem);
+    width: 11rem;
+  }
+}
+/* Stacked layouts have no room below the drawing, so a small tree stands beside the buttons. */
+@media (max-width: 59.99em) {
+  html[data-christmas] :is(.christmas-hero-tree, .christmas-hero-gifts) {
+    display: none;
+  }
+  html[data-christmas] .christmas-hero-aside {
+    right: -0.5rem;
+    bottom: -1.5rem;
+    z-index: -1;
+    display: block;
+    width: min(7rem, 34vw);
+  }
+}
+
+@media (min-width: 40em) and (max-width: 59.99em) {
+  html[data-christmas] .christmas-hero-aside {
+    width: 6rem;
+  }
+}
+
+/* Every 38 seconds the sleigh crosses the top of the hero, in about nine. It flies behind the
+   words, and pale enough to read them over it. */
+html[data-christmas] .christmas-sleigh {
+  top: 8.5rem;
+  left: 0;
+  z-index: -1;
+  width: 13rem;
+  aspect-ratio: 250 / 78;
+  background: url("../assets/sleigh.svg") center / contain no-repeat;
+  opacity: 0.5;
+  transform: translate3d(-22rem, 0, 0);
+  animation: christmas-sleigh 38s linear 7s infinite;
+}
+/* A faint trail of light behind it. */
+.christmas-sleigh::before {
+  content: "";
+  position: absolute;
+  top: 62%;
+  right: 96%;
+  width: 8rem;
+  height: 2px;
+  background: linear-gradient(270deg, rgb(206 158 48 / 0.9), transparent);
+  transform: rotate(-7deg);
+  transform-origin: 100% 50%;
+}
+@keyframes christmas-sleigh {
+  0% {
+    transform: translate3d(-22rem, 2rem, 0) rotate(-3deg);
+  }
+  8% {
+    transform: translate3d(22vw, -0.5rem, 0) rotate(-5deg);
+  }
+  16% {
+    transform: translate3d(68vw, -3.5rem, 0) rotate(-3deg);
+  }
+  24%,
+  100% {
+    transform: translate3d(calc(100vw + 10rem), -5rem, 0) rotate(-4deg);
+  }
+}
+@media (max-width: 47.99em) {
+  html[data-christmas] .christmas-sleigh {
+    width: 8.5rem;
+  }
+}
+
+/* ---------- Corners: other page openings, and the dark panel on the home page ---------- */
+
+/* A pine branch reaching in from the top corner, with two baubles hanging below it. */
+html[data-christmas] .christmas-sprig {
+  top: -2.6rem;
+  right: -2.4rem;
+  z-index: 0;
+  width: clamp(7.5rem, 15vw, 13rem);
+  transform: rotate(142deg);
+}
+html[data-christmas] :is(.christmas-bauble--page-1, .christmas-bauble--page-2) {
+  z-index: 0;
+}
+.christmas-bauble--page-1 {
+  --size: clamp(1.6rem, 3vw, 2.6rem);
+  --thread: clamp(40px, 9vw, 130px);
+  --from-right: clamp(18px, 4.5vw, 74px);
+  --swing: 4.8s;
+}
+.christmas-bauble--page-2 {
+  --size: clamp(1.2rem, 2.2vw, 2rem);
+  --thread: clamp(24px, 6vw, 84px);
+  --from-right: clamp(58px, 9vw, 148px);
+  --swing: 4.1s;
+}
+
+/* ---------- Lower on the page ---------- */
+
+/* The space under the shorter column of "What we hold our work to", where there are two. */
+html[data-christmas] .principles {
+  position: relative;
+}
+html[data-christmas] .christmas-principles-tree {
+  bottom: 0;
+  left: 4%;
+  z-index: -1;
+  width: 20rem;
+}
+
+@media (max-width: 59.99em) {
+  html[data-christmas] .christmas-principles-tree {
+    display: none;
+  }
+}
+
+/* Santa beside the mark in the closing panel, in the warm light of his lantern. */
+html[data-christmas] .cta__inner {
+  position: relative;
+}
+html[data-christmas] .christmas-santa {
+  right: clamp(-2.5rem, -2vw, -0.5rem);
+  bottom: calc(var(--section) * -1 + 1.6rem);
+  z-index: 1;
+  width: clamp(8rem, 19vw, 15rem);
+}
+.christmas-santa::before {
+  content: "";
+  position: absolute;
+  inset: -30% -40% -20%;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgb(255 190 92 / 0.26), rgb(255 170 80 / 0.08) 55%, transparent);
+}

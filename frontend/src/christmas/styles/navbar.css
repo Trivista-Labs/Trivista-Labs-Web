@@ -1,0 +1,187 @@
+/* The season's greeting, and the header: frosted charcoal, icicles, and a hat on the logo. */
+
+/* ---------- Greeting ---------- */
+
+.christmas-greeting {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding-inline: 3.25rem;
+  background:
+    linear-gradient(90deg, transparent, rgb(244 201 93 / 0.75) 30%, rgb(244 201 93 / 0.75) 70%, transparent) bottom / 100% 1px no-repeat,
+    radial-gradient(38rem 5rem at 50% 120%, rgb(0 209 178 / 0.2), transparent 70%),
+    linear-gradient(90deg, #0f3d30, var(--christmas-evergreen) 50%, #0f3d30);
+  color: #f7f5ef;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  text-align: center;
+}
+.christmas-greeting[hidden] {
+  display: none;
+}
+.christmas-greeting p {
+  padding-block: 0.5rem;
+}
+.christmas-greeting__slogan {
+  margin-left: 0.35em;
+  color: var(--christmas-gold);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.christmas-greeting b {
+  font-weight: 600;
+}
+.christmas-greeting button {
+  position: absolute;
+  top: 0;
+  right: max(0.25rem, calc(50% - var(--container) / 2));
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.christmas-greeting button:hover {
+  color: var(--christmas-gold);
+}
+.christmas-greeting button:focus-visible {
+  outline: 2px solid var(--christmas-gold);
+  outline-offset: -6px;
+}
+.christmas-greeting svg {
+  width: 0.8rem;
+  height: 0.8rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 1.8;
+}
+@media (max-width: 47.99em) {
+  .christmas-greeting {
+    padding-inline: 2.75rem;
+    font-size: 0.8125rem;
+  }
+  .christmas-greeting__slogan {
+    display: block;
+    margin-left: 0;
+  }
+}
+/* The phone menu fills the screen below the header. With the greeting above, the header starts
+   lower, so the menu's last lines get room to scroll clear of the bottom edge. */
+.christmas-greeting:not([hidden]) ~ .site-header .mobile-menu__inner {
+  padding-bottom: calc(var(--space-2xl) + 4rem);
+}
+
+/* One skip link at a time: the one before the greeting leads in season, the header's otherwise. */
+.christmas-skip-link,
+html[data-christmas] .site-header .skip-link {
+  display: none;
+}
+html[data-christmas] .christmas-skip-link {
+  display: block;
+}
+html[data-christmas] .christmas-skip-link:focus {
+  outline-color: var(--christmas-gold);
+}
+
+/* ---------- Header ---------- */
+
+/* The candy-cane line under a link, in place of the plain one. */
+html[data-christmas] .site-nav__link::after {
+  bottom: -2px;
+  height: 3px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(-60deg, var(--christmas-red) 0 5px, #fff 5px 9px);
+}
+html[data-christmas] .site-nav__link[aria-current="page"]::after {
+  background: repeating-linear-gradient(-60deg, var(--teal) 0 5px, #fff 5px 9px);
+}
+
+/* Painted frost rather than a live blur: a backdrop blur over the animated hero repaints every
+   frame. Nearly opaque, so the text on it stays readable over anything. */
+html[data-christmas][data-christmas-navbar="dark"] .site-header {
+  --focus: var(--teal);
+  border-color: rgb(191 234 245 / 0.5);
+  background:
+    linear-gradient(180deg, rgb(221 245 255 / 0.1), transparent 38%),
+    radial-gradient(30rem 6rem at 12% 110%, rgb(0 209 178 / 0.16), transparent 70%),
+    radial-gradient(34rem 6rem at 78% 120%, rgb(244 201 93 / 0.1), transparent 70%),
+    rgb(17 20 22 / 0.965);
+}
+html[data-christmas][data-christmas-navbar="dark"] .site-header.is-scrolled {
+  box-shadow: 0 14px 30px -18px rgb(8 20 26 / 0.7);
+}
+/* Frost gathers at the header's ends, behind everything on it. */
+html[data-christmas] .site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(90deg, #cfeaf3, #a8d4e2);
+  -webkit-mask:
+    url("../assets/frost-corner.svg") left top / 210px no-repeat,
+    url("../assets/frost-corner-small.svg") right bottom / 190px no-repeat;
+  mask:
+    url("../assets/frost-corner.svg") left top / 210px no-repeat,
+    url("../assets/frost-corner-small.svg") right bottom / 190px no-repeat;
+  opacity: 0.42;
+}
+html[data-christmas][data-christmas-navbar="dark"]
+  :is(.brand, .menu-toggle, .site-nav__link:hover, .site-nav__link[aria-current="page"]) {
+  color: #f4f7f8;
+}
+html[data-christmas][data-christmas-navbar="dark"] .site-nav__link:not(:hover, [aria-current="page"]) {
+  color: #cfd6d8;
+}
+html[data-christmas][data-christmas-navbar="dark"] .site-nav .button--primary {
+  --button-fill: var(--teal);
+  --button-band: var(--christmas-red);
+  color: var(--ink);
+}
+html[data-christmas][data-christmas-navbar="dark"] .site-nav .button--primary:hover {
+  --button-fill: #3ae3ca;
+}
+html[data-christmas][data-christmas-navbar="dark"] .menu-toggle__glyph {
+  background: linear-gradient(90deg, #eceae4 0 28%, transparent 28% 36%, #8d9497 36% 64%, transparent 64% 72%, var(--teal) 72%);
+}
+
+/* A row of icicles below the header. It hangs outside it, so the header keeps its height. */
+html[data-christmas] .christmas-icicles {
+  top: calc(100% + 1px);
+  right: 0;
+  left: 0;
+  height: 26px;
+  background: url("../assets/icicles.svg") 50% 0 repeat-x;
+  filter: drop-shadow(0 1px 1px rgb(60 110 130 / 0.25));
+}
+html[data-christmas].is-menu-open .christmas-icicles {
+  display: none;
+}
+
+/* The hat is laid over the logo, whose own file is untouched. It sways from where it sits. */
+html[data-christmas] .brand {
+  position: relative;
+}
+html[data-christmas] .christmas-hat {
+  top: -0.78rem;
+  left: -0.5rem;
+  width: 1.95rem;
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.35));
+  transform: rotate(-16deg);
+  transform-origin: 45% 85%;
+  animation: christmas-hat 5.5s ease-in-out var(--christmas-start) infinite alternate;
+}
+@keyframes christmas-hat {
+  from {
+    transform: rotate(-16deg);
+  }
+  to {
+    transform: rotate(-8deg);
+  }
+}

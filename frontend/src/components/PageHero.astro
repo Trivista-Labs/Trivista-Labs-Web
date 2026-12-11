@@ -1,5 +1,6 @@
 ---
 import ScenePoster from "./ScenePoster.astro";
+import Christmas from "../christmas/Christmas.astro";
 import type { SceneName } from "../lib/scenes";
 
 interface Props {
@@ -22,7 +23,7 @@ const { eyebrow, title, lede, scene = true, sceneName = "field" } = Astro.props;
     <h1 class="page-hero__title">{title}</h1>
     {lede && <p class="lede">{lede}</p>}
     <slot />
-  </div>
+  </div>{scene && <Christmas at="page-hero" />}
 </section>
 
 <style>

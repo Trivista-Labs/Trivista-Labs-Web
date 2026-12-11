@@ -17,8 +17,8 @@
     "test:e2e": "playwright test",
     "assets": "node scripts/prepare-assets.mjs",
     "icons": "node --experimental-strip-types scripts/brand-icons.mjs",
-    "frost": "node scripts/winter-frost.mjs",
-    "snow": "node scripts/winter-snow.mjs"
+    "christmas": "node scripts/christmas/frost.mjs && node scripts/christmas/snow.mjs && node scripts/christmas/drawings.mjs",
+    "christmas:images": "node scripts/christmas/images.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^7.0.0",

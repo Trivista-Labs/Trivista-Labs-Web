@@ -5,10 +5,10 @@ import BaseHead from "../components/BaseHead.astro";
 import JsonLdScript from "../components/JsonLd.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
-import WinterSeason from "../components/WinterSeason.astro";
+import Christmas from "../christmas/Christmas.astro";
 import type { JsonLd } from "../lib/seo";
-import { winterLayer } from "../lib/season";
-import { christmasTheme } from "../data/season";
+import { scriptHash } from "../christmas/start";
+import { CHRISTMAS_THEME, NAVBAR } from "../christmas/theme";
 import { site } from "../data/site";
 
 interface Props {
@@ -22,22 +22,25 @@ interface Props {
 }
 
 const { schema = [], ...head } = Astro.props;
-// The seasonal winter layer (src/data/season.ts). When it is off, it adds nothing to the page.
-const winter = winterLayer(christmasTheme);
+// The Christmas theme (src/christmas/theme.ts). When it is off, it adds nothing to the page.
+const christmas = CHRISTMAS_THEME ? { "data-christmas-navbar": NAVBAR } : {};
+// Added here because the policy is written with the <head>, before the body's components render.
+// `astro dev` applies no policy.
+if (CHRISTMAS_THEME) Astro.csp?.insertScriptHash(scriptHash);
 ---
 
 <!doctype html>
-<html lang="en" {...winter.rootAttributes}>
+<html lang="en" {...christmas}>
   <head>
     <BaseHead {...head} />
-    {schema.map((data) => <JsonLdScript data={data} />)}
+    {schema.map((data) => <JsonLdScript data={data} />)}<Christmas at="head" />
   </head>
   <body data-ga-id={site.googleAnalyticsId} data-live-host={new URL(site.url).hostname}>
-    <SiteHeader />
+    <Christmas at="page-top" /><SiteHeader />
     <main id="main" tabindex="-1">
       <slot />
     </main>
-    <SiteFooter />{winter.render && <WinterSeason layer={winter} />}
+    <SiteFooter /><Christmas at="page-end" />
     <script>
       import "../scripts/site";
       import "../scripts/motion";

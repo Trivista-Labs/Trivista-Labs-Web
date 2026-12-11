@@ -1,4 +1,5 @@
 ---
+import Christmas from "../christmas/Christmas.astro";
 import { principles, siteFacts } from "../data/principles";
 // The evidence panel is an instrument readout: fixed facts about the site, then live figures
 // that motion.ts measures in the visitor's own browser (hidden until it has them).
@@ -53,7 +54,7 @@ import { principles, siteFacts } from "../data/principles";
       </dl>
     </div>
     <p class="evidence__note">You can check each of these in your browser’s developer tools.</p>
-  </aside>
+  </aside><Christmas at="principles" />
 </div>
 
 <style>

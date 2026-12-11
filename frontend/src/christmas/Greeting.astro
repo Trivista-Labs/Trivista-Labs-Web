@@ -1,0 +1,22 @@
+---
+// The season's greeting above the header, and the small script that starts the whole theme when the
+// visitor's date is in season. The script runs as soon as the greeting is parsed, before anything
+// is painted, so the theme never flashes on or moves the page. It is inline, so BaseLayout adds its
+// hash to the content security policy.
+//
+// The greeting comes before the header, so its button would be reached before the header's "Skip to
+// content" link. In season this copy of the link leads the page instead, and the header's is hidden.
+import { script } from "./start";
+---
+
+<a class="skip-link christmas-skip-link" href="#main">Skip to content</a>
+<aside class="christmas-greeting" id="christmas-greeting" aria-label="Season's greetings" data-nosnippet hidden>
+  <p>
+    Season’s Greetings from Trivista Labs <span aria-hidden="true">🎄</span>
+    <span class="christmas-greeting__slogan">BUILD. INNOVATE. SCALE. into <b></b></span>
+  </p>
+  <button type="button" aria-label="Dismiss the season's greeting">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"></path></svg>
+  </button>
+</aside>
+<script is:inline set:html={script} />
